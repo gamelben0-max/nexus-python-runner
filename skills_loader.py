@@ -6,19 +6,21 @@ from pathlib import Path
 from runner_config import EXECUTION_TIMEOUT_SEC, GITHUB_SKILLS_RAW_BASE
 
 BASE_DIR = Path(__file__).resolve().parent
-LOCAL_SKILLS_DIR = BASE_DIR / "skills"
+LOCAL_SKILLS_DIR = BASE_DIR
+
+IGNORED_FILES = {"main.py", "skills_loader.py", "github_uploader.py", "runner_config.py"}
 
 
 def list_skills() -> list[str]:
     names = set()
     if LOCAL_SKILLS_DIR.exists():
         for p in LOCAL_SKILLS_DIR.glob("*.py"):
-            if not p.name.startswith("_"):
+            if not p.name.startswith("_") and p.name not in IGNORED_FILES:
                 names.add(p.stem)
     tmp_dir = Path(tempfile.gettempdir()) / "nexus_github_skills"
     if tmp_dir.exists():
         for p in tmp_dir.glob("*.py"):
-            if not p.name.startswith("_"):
+            if not p.name.startswith("_") and p.name not in IGNORED_FILES:
                 names.add(p.stem)
     return sorted(names)
 
@@ -50,6 +52,8 @@ def save_local_skill_cache(filename: str, code: str) -> str:
 
 def _resolve_skill_path(skill_name: str) -> Path | None:
     filename = f"{skill_name}.py"
+    if filename in IGNORED_FILES:
+        return None
 
     remote_path = _download_skill_from_github(filename)
     if remote_path and remote_path.exists():
