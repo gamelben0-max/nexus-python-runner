@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Python Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="runner-shell">
+    <header class="runner-header">
+      <h1>Nexus Python Runner</h1>
+      <span id="api-status" class="status-pill">Vérification...</span>
+    </header>
+
+    <section id="login-card" class="runner-card">
+      <label for="password-input">Mot de passe du site</label>
+      <input id="password-input" type="password" placeholder="Entre ton mot de passe..." />
+      <div class="actions">
+        <button id="login-btn" type="button" class="btn-primary">Déverrouiller</button>
+      </div>
+    </section>
+
+    <div id="workspace" class="workspace hidden">
+      <section class="runner-card">
+        <label for="skill-select">Compétence Python</label>
+        <select id="skill-select">
+          <option value="exemple_skill">exemple_skill</option>
+        </select>
+
+        <label for="payload-input">Paramètres JSON (payload)</label>
+        <textarea id="payload-input" rows="4">{ "texte": "bonjour depuis nexus" }</textarea>
+
+        <div class="actions">
+          <button id="refresh-btn" type="button" class="btn-secondary">Actualiser</button>
+          <button id="run-btn" type="button" class="btn-primary">Exécuter Python</button>
+        </div>
+      </section>
+
+      <section class="runner-card">
+        <label for="skill-file-input">Ajouter / envoyer un fichier de compétence (.py) vers GitHub</label>
+        <input id="skill-file-input" type="file" accept=".py,text/x-python" />
+        <div class="actions">
+          <button id="upload-skill-btn" type="button" class="btn-primary">Téléverser vers GitHub</button>
+        </div>
+      </section>
+
+      <section class="runner-output">
+        <div class="output-label">Résultat d'exécution</div>
+        <pre id="output-box" class="output-box">Prêt.</pre>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
